@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare | Superior University Complaint Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">CC</span>
+        <div>
+          <h1>CampusCare</h1>
+          <p>Superior University Student Portal</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#submit-section">Submit</a>
+        <a href="#track-section">Track ID</a>
+        <a href="#feed-section">Live Feed</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="pill">No Admin Panel • Direct Student Flow</span>
+        <h2>Report Campus Issues in Seconds</h2>
+        <p>Submit classroom fan, washroom, lab PC, light, or drinking water complaints, get a tracking ID, and export records as a .txt file.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#submit-section">Submit Complaint</a>
+          <button class="btn btn-ghost" id="exportTxtBtn" type="button">Export complaints.txt</button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong id="totalCount">0</strong>
+          <span>Total</span>
+        </div>
+        <div class="stat-card">
+          <strong id="pendingCount">0</strong>
+          <span>Pending</span>
+        </div>
+        <div class="stat-card">
+          <strong id="resolvedCount">0</strong>
+          <span>Resolved</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card" id="submit-section">
+        <h3>Submit a Complaint</h3>
+        <form id="complaintForm">
+          <label for="rollNo">Roll Number</label>
+          <input id="rollNo" type="text" placeholder="BCSM-F24-034" required />
+
+          <label for="studentName">Student Name</label>
+          <input id="studentName" type="text" placeholder="Eman Fatima" required />
+
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="Classroom Fan">Classroom Fan</option>
+            <option value="Washroom Cleaning">Washroom Cleaning</option>
+            <option value="Computer Lab PC">Computer Lab PC</option>
+            <option value="Classroom Lights">Classroom Lights</option>
+            <option value="Drinking Water">Drinking Water</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="location">Location</label>
+          <input id="location" type="text" placeholder="Block B, Room 12" required />
+
+          <label for="description">Issue Details</label>
+          <textarea id="description" rows="3" placeholder="Describe the issue clearly..." required></textarea>
+
+          <button class="btn btn-primary full-width" type="submit">Generate ID & Submit</button>
+        </form>
+        <div id="submitResult" class="notice hidden"></div>
+      </section>
+
+      <section class="card" id="track-section">
+        <h3>Track Complaint Status</h3>
+        <form id="trackForm" class="inline-form">
+          <input id="trackIdInput" type="text" placeholder="CMP-1001" required />
+          <button class="btn btn-secondary" type="submit">Track</button>
+        </form>
+        <div id="trackResult" class="track-box">Enter a complaint ID to check its current status.</div>
+      </section>
+    </div>
+
+    <section class="card" id="feed-section">
+      <div class="feed-header">
+        <h3>Submitted Complaints</h3>
+        <select id="filterStatus">
+          <option value="ALL">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+      <div id="complaintsList" class="complaints-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
