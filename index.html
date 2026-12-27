@@ -1,110 +1,146 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusCare | Superior University Complaint Portal</title>
+  <title>CampusCare | Superior University Portal</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-badge">CC</span>
+  <!-- Gate 1: Login / Register Screen -->
+  <section id="authScreen" class="gate-screen">
+    <div class="auth-card">
+      <div class="brand-row">
+        <span class="badge-cc">CC</span>
         <div>
           <h1>CampusCare</h1>
-          <p>Superior University Student Portal</p>
+          <p>Superior University Complaint System</p>
         </div>
       </div>
-      <nav class="nav-links">
-        <a href="#submit-section">Submit</a>
-        <a href="#track-section">Track ID</a>
-        <a href="#feed-section">Live Feed</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="pill">No Admin Panel • Direct Student Flow</span>
-        <h2>Report Campus Issues in Seconds</h2>
-        <p>Submit classroom fan, washroom, lab PC, light, or drinking water complaints, get a tracking ID, and export records as a .txt file.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#submit-section">Submit Complaint</a>
-          <button class="btn btn-ghost" id="exportTxtBtn" type="button">Export complaints.txt</button>
-        </div>
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" type="button">Login</button>
+        <button id="tabRegister" class="tab" type="button">Student Register</button>
       </div>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <strong id="totalCount">0</strong>
-          <span>Total</span>
-        </div>
-        <div class="stat-card">
-          <strong id="pendingCount">0</strong>
-          <span>Pending</span>
-        </div>
-        <div class="stat-card">
-          <strong id="resolvedCount">0</strong>
-          <span>Resolved</span>
-        </div>
-      </div>
-    </section>
 
-    <div class="two-col">
-      <section class="card" id="submit-section">
-        <h3>Submit a Complaint</h3>
-        <form id="complaintForm">
-          <label for="rollNo">Roll Number</label>
-          <input id="rollNo" type="text" placeholder="BCSM-F24-034" required />
-
-          <label for="studentName">Student Name</label>
-          <input id="studentName" type="text" placeholder="Eman Fatima" required />
-
-          <label for="category">Category</label>
-          <select id="category" required>
-            <option value="Classroom Fan">Classroom Fan</option>
-            <option value="Washroom Cleaning">Washroom Cleaning</option>
-            <option value="Computer Lab PC">Computer Lab PC</option>
-            <option value="Classroom Lights">Classroom Lights</option>
-            <option value="Drinking Water">Drinking Water</option>
-            <option value="Other">Other</option>
+      <form id="loginForm" class="stack">
+        <label>
+          Role
+          <select id="loginRole">
+            <option value="student">Student</option>
+            <option value="admin">Administrator</option>
           </select>
+        </label>
+        <label>
+          Roll No / Username
+          <input id="loginUser" type="text" placeholder="CS-034 or admin" required />
+        </label>
+        <label>
+          Password
+          <input id="loginPass" type="password" placeholder="Enter password" required />
+        </label>
+        <button class="btn-primary" type="submit">Sign In</button>
+        <p class="hint">Demo Student: <b>CS-034</b> / <b>1234</b> | Admin: <b>admin</b> / <b>admin123</b></p>
+      </form>
 
-          <label for="location">Location</label>
-          <input id="location" type="text" placeholder="Block B, Room 12" required />
+      <form id="registerForm" class="stack hidden">
+        <label>
+          Full Name
+          <input id="regName" type="text" placeholder="Eman Fatima" required />
+        </label>
+        <label>
+          Student ID / Roll No
+          <input id="regId" type="text" placeholder="CS-034" required />
+        </label>
+        <label>
+          Department
+          <input id="regDept" type="text" placeholder="Computer Science" required />
+        </label>
+        <label>
+          Password
+          <input id="regPass" type="password" minlength="4" required />
+        </label>
+        <button class="btn-primary" type="submit">Create Account</button>
+      </form>
 
-          <label for="description">Issue Details</label>
-          <textarea id="description" rows="3" placeholder="Describe the issue clearly..." required></textarea>
-
-          <button class="btn btn-primary full-width" type="submit">Generate ID & Submit</button>
-        </form>
-        <div id="submitResult" class="notice hidden"></div>
-      </section>
-
-      <section class="card" id="track-section">
-        <h3>Track Complaint Status</h3>
-        <form id="trackForm" class="inline-form">
-          <input id="trackIdInput" type="text" placeholder="CMP-1001" required />
-          <button class="btn btn-secondary" type="submit">Track</button>
-        </form>
-        <div id="trackResult" class="track-box">Enter a complaint ID to check its current status.</div>
-      </section>
+      <p id="authMsg" class="error-text"></p>
     </div>
+  </section>
 
-    <section class="card" id="feed-section">
-      <div class="feed-header">
-        <h3>Submitted Complaints</h3>
-        <select id="filterStatus">
-          <option value="ALL">All Statuses</option>
-          <option value="Pending">Pending</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Resolved">Resolved</option>
-        </select>
+  <!-- Gate 2: Main Landing Screen (Enter Student/Admin Portal) -->
+  <section id="landingScreen" class="gate-screen hidden">
+    <div class="hero-card">
+      <span class="pill">Logged in as <strong id="landingRoleLabel">Student</strong></span>
+      <h2>Welcome to CampusCare</h2>
+      <p id="landingUserText">CS-034 — Eman Fatima</p>
+      <div class="hero-actions">
+        <button id="enterPortalBtn" class="btn-primary" type="button">Enter Student Portal</button>
+        <button id="landingLogoutBtn" class="btn-secondary" type="button">Logout</button>
       </div>
-      <div id="complaintsList" class="complaints-list"></div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- Gate 3: Portal App -->
+  <div id="portalApp" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <span class="badge-cc">CC</span>
+          <div>
+            <strong>CampusCare</strong>
+            <small id="sessionBadge">CS-034 (Student)</small>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#submitSection">Submit</a>
+          <a href="#trackSection">Track ID</a>
+          <a href="#listSection">My / All Complaints</a>
+          <button id="exportBtn" class="btn-secondary" type="button">Export complaints.txt</button>
+          <button id="logoutBtn" class="btn-ghost" type="button">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-grid">
+        <div class="stat-card"><span>Total</span><strong id="statTotal">0</strong></div>
+        <div class="stat-card"><span>Submitted / Pending</span><strong id="statPending">0</strong></div>
+        <div class="stat-card"><span>In Progress</span><strong id="statProgress">0</strong></div>
+        <div class="stat-card"><span>Resolved</span><strong id="statResolved">0</strong></div>
+      </section>
+
+      <section id="submitSection" class="panel">
+        <h2>Register a New Complaint</h2>
+        <form id="complaintForm" class="form-grid">
+          <input id="cmpTitle" type="text" placeholder="Title (e.g., Projector not working)" required />
+          <select id="cmpDept">
+            <option value="IT & Labs">IT & Labs</option>
+            <option value="Facilities">Facilities</option>
+            <option value="Sanitation">Sanitation</option>
+            <option value="Academic">Academic</option>
+          </select>
+          <input id="cmpLocation" type="text" placeholder="Location (e.g., Block B, Room 12)" required />
+          <textarea id="cmpDesc" rows="3" placeholder="Describe the issue..." required></textarea>
+          <button class="btn-primary" type="submit">Submit Complaint</button>
+        </form>
+        <p id="submitMsg" class="success-text"></p>
+      </section>
+
+      <section id="trackSection" class="panel">
+        <h2>Track Complaint Status</h2>
+        <div class="track-row">
+          <input id="trackIdInput" type="text" placeholder="Enter ID (e.g., CMP-1001)" />
+          <button id="trackBtn" class="btn-primary" type="button">Track</button>
+        </div>
+        <div id="trackResult" class="result-box">Enter a complaint ID to view progress.</div>
+      </section>
+
+      <section id="listSection" class="panel">
+        <h2 id="listHeading">My Complaints</h2>
+        <div id="complaintList" class="complaint-list"></div>
+      </section>
+    </main>
+  </div>
 
   <script src="app.js"></script>
 </body>
