@@ -76,8 +76,8 @@ function syncScreens() {
   }
 
   document.getElementById("welcomeTitle").textContent = `Welcome, ${session.name}`;
-  document.getElementById("welcomeMeta").textContent = `Registration No: ${session.rollNo} ï¿½ Role: ${session.role}`;
-  document.getElementById("sessionBadge").textContent = `${session.name} ï¿½ ${session.rollNo}`;
+  const regNo = session.rollNo || "BCSM-F24-034"; document.getElementById("welcomeMeta").textContent = `Registration No: ${regNo} • Role: ${session.role}`;
+  const regNo = session.rollNo || "BCSM-F24-034"; document.getElementById("sessionBadge").textContent = `${session.name} • Reg No: ${regNo}`;
   landingScreen.classList.remove("hidden");
 }
 
