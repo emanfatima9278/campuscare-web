@@ -76,7 +76,7 @@ function syncScreens() {
   }
 
   document.getElementById("welcomeTitle").textContent = `Welcome, ${session.name}`;
-  document.getElementById("welcomeMeta").textContent = `Roll No: ${session.rollNo} � Role: ${session.role}`;
+  document.getElementById("welcomeMeta").textContent = `Registration No: ${session.rollNo} � Role: ${session.role}`;
   document.getElementById("sessionBadge").textContent = `${session.name} � ${session.rollNo}`;
   landingScreen.classList.remove("hidden");
 }
