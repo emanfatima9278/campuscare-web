@@ -197,5 +197,3 @@ function renderPortal() {
     };
   });
 }
-
-syncScreens();
