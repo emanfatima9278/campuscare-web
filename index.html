@@ -1,145 +1,165 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusCare | Superior University Portal</title>
+  <title>CampusCare � Superior University</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Gate 1: Login / Register Screen -->
-  <section id="authScreen" class="gate-screen">
+  <section id="authScreen" class="auth-wrap">
     <div class="auth-card">
       <div class="brand-row">
-        <svg class="brand-logo" viewBox="0 0 64 64" width="44" height="44" aria-label="Superior University Logo" role="img"><circle cx="32" cy="32" r="28" fill="none" stroke="#6b21a8" stroke-width="3.5" /><circle cx="32" cy="32" r="4" fill="#6b21a8" /><g stroke="#6b21a8" stroke-width="2.2" stroke-linecap="round"><line x1="32" y1="32" x2="32" y2="10" /><line x1="32" y1="32" x2="51" y2="21" /><line x1="32" y1="32" x2="51" y2="43" /><line x1="32" y1="32" x2="32" y2="54" /><line x1="32" y1="32" x2="13" y2="43" /><line x1="32" y1="32" x2="13" y2="21" /></g><g fill="#6b21a8"><circle cx="32" cy="10" r="3" /><circle cx="51" cy="21" r="3" /><circle cx="51" cy="43" r="3" /><circle cx="32" cy="54" r="3" /><circle cx="13" cy="43" r="3" /><circle cx="13" cy="21" r="3" /></g></svg>
+        <svg class="brand-logo" viewBox="0 0 64 64" width="44" height="44" aria-label="Superior University Logo" role="img">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#6b21a8" stroke-width="3.5" />
+          <circle cx="32" cy="32" r="4" fill="#6b21a8" />
+          <g stroke="#6b21a8" stroke-width="2.2" stroke-linecap="round">
+            <line x1="32" y1="32" x2="32" y2="10" />
+            <line x1="32" y1="32" x2="51" y2="21" />
+            <line x1="32" y1="32" x2="51" y2="43" />
+            <line x1="32" y1="32" x2="32" y2="54" />
+            <line x1="32" y1="32" x2="13" y2="43" />
+            <line x1="32" y1="32" x2="13" y2="21" />
+          </g>
+          <g fill="#6b21a8">
+            <circle cx="32" cy="10" r="3" />
+            <circle cx="51" cy="21" r="3" />
+            <circle cx="51" cy="43" r="3" />
+            <circle cx="32" cy="54" r="3" />
+            <circle cx="13" cy="43" r="3" />
+            <circle cx="13" cy="21" r="3" />
+          </g>
+        </svg>
         <div>
           <h1>CampusCare</h1>
-          <p>Superior University Complaint System</p>
+          <p class="hint">Superior University Complaint System</p>
         </div>
       </div>
 
-      <div class="tabs">
-        <button id="tabLogin" class="tab active" type="button">Login</button>
-        <button id="tabRegister" class="tab" type="button">Student Register</button>
+      <div class="mode-tabs">
+        <button id="loginTabBtn" class="tab-btn active" type="button">Login</button>
+        <button id="registerTabBtn" class="tab-btn" type="button">Student Register</button>
       </div>
 
-      <form id="loginForm" class="stack">
-        <label>
-          Role
-          <select id="loginRole">
-            <option value="student">Student</option>
-            <option value="admin">Administrator</option>
-          </select>
-        </label>
-        <label>
-          Roll No / Username
-          <input id="loginUser" type="text" placeholder="CS-034 or admin" required />
-        </label>
-        <label>
-          Password
-          <input id="loginPass" type="password" placeholder="Enter password" required />
-        </label>
+      <form id="loginForm">
+        <label>Role</label>
+        <select id="loginRole">
+          <option value="student">Student</option>
+          <option value="admin">Administrator</option>
+        </select>
+
+        <label>Roll No / Username</label>
+        <input id="loginId" type="text" value="CS-034" required />
+
+        <label>Password</label>
+        <input id="loginPass" type="password" value="1234" required />
+
         <button class="btn-primary" type="submit">Sign In</button>
-        <p class="hint">Demo Student: <b>CS-034</b> / <b>1234</b> | Admin: <b>admin</b> / <b>admin123</b></p>
+        <p class="hint">Demo Student: <strong>CS-034</strong> (BCSM-F24-034) / <strong>1234</strong> | Admin: <strong>admin</strong> / <strong>admin123</strong></p>
       </form>
 
-      <form id="registerForm" class="stack hidden">
-        <label>
-          Full Name
-          <input id="regName" type="text" placeholder="Eman Fatima" required />
-        </label>
-        <label>
-          Student ID / Roll No
-          <input id="regId" type="text" placeholder="CS-034" required />
-        </label>
-        <label>
-          Department
-          <input id="regDept" type="text" placeholder="Computer Science" required />
-        </label>
-        <label>
-          Password
-          <input id="regPass" type="password" minlength="4" required />
-        </label>
-        <button class="btn-primary" type="submit">Create Account</button>
-      </form>
+      <form id="registerForm" class="hidden">
+        <label>Full Name</label>
+        <input id="regName" type="text" value="Eman Fatima" required />
 
-      <p id="authMsg" class="error-text"></p>
+        <label>Roll Number</label>
+        <input id="regRoll" type="text" value="BCSM-F24-034" required />
+
+        <label>Password</label>
+        <input id="regPass" type="password" placeholder="Create password" required />
+
+        <button class="btn-primary" type="submit">Create Student Account</button>
+      </form>
     </div>
   </section>
 
-  <!-- Gate 2: Main Landing Screen (Enter Student/Admin Portal) -->
-  <section id="landingScreen" class="gate-screen hidden">
-    <div class="hero-card">
-      <span class="pill">Logged in as <strong id="landingRoleLabel">Student</strong></span>
-      <h2>Welcome to CampusCare</h2>
-      <p id="landingUserText">CS-034 — Eman Fatima</p>
-      <div class="hero-actions">
-        <button id="enterPortalBtn" class="btn-primary" type="button">Enter Student Portal</button>
-        <button id="landingLogoutBtn" class="btn-secondary" type="button">Logout</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gate 3: Portal App -->
-  <div id="portalApp" class="hidden">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand-row">
-          <svg class="brand-logo" viewBox="0 0 64 64" width="44" height="44" aria-label="Superior University Logo" role="img"><circle cx="32" cy="32" r="28" fill="none" stroke="#6b21a8" stroke-width="3.5" /><circle cx="32" cy="32" r="4" fill="#6b21a8" /><g stroke="#6b21a8" stroke-width="2.2" stroke-linecap="round"><line x1="32" y1="32" x2="32" y2="10" /><line x1="32" y1="32" x2="51" y2="21" /><line x1="32" y1="32" x2="51" y2="43" /><line x1="32" y1="32" x2="32" y2="54" /><line x1="32" y1="32" x2="13" y2="43" /><line x1="32" y1="32" x2="13" y2="21" /></g><g fill="#6b21a8"><circle cx="32" cy="10" r="3" /><circle cx="51" cy="21" r="3" /><circle cx="51" cy="43" r="3" /><circle cx="32" cy="54" r="3" /><circle cx="13" cy="43" r="3" /><circle cx="13" cy="21" r="3" /></g></svg>
-          <div>
-            <strong>CampusCare</strong>
-            <small id="sessionBadge">CS-034 (Student)</small>
-          </div>
+  <section id="landingScreen" class="auth-wrap hidden">
+    <div class="auth-card">
+      <div class="brand-row">
+        <svg class="brand-logo" viewBox="0 0 64 64" width="44" height="44" aria-label="Superior University Logo" role="img">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#6b21a8" stroke-width="3.5" />
+          <circle cx="32" cy="32" r="4" fill="#6b21a8" />
+        </svg>
+        <div>
+          <h2 id="welcomeTitle">Welcome, Eman Fatima</h2>
+          <p id="welcomeMeta" class="hint">Roll No: BCSM-F24-034</p>
         </div>
-        <nav class="nav-links">
-          <a href="#submitSection">Submit</a>
-          <a href="#trackSection">Track ID</a>
-          <a href="#listSection">My / All Complaints</a>
-          <button id="exportBtn" class="btn-secondary" type="button">Export complaints.txt</button>
-          <button id="logoutBtn" class="btn-ghost" type="button">Logout</button>
-        </nav>
       </div>
+      <button id="enterPortalBtn" class="btn-primary" type="button">Enter Portal</button>
+    </div>
+  </section>
+
+  <div id="portalApp" class="portal-wrap hidden">
+    <header class="top-bar">
+      <div class="brand-row">
+        <svg class="brand-logo" viewBox="0 0 64 64" width="40" height="40" aria-label="Superior University Logo" role="img">
+          <circle cx="32" cy="32" r="28" fill="none" stroke="#6b21a8" stroke-width="3.5" />
+          <circle cx="32" cy="32" r="4" fill="#6b21a8" />
+        </svg>
+        <div>
+          <strong>CampusCare</strong>
+          <div id="sessionBadge" class="hint">Eman Fatima � BCSM-F24-034</div>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn-secondary" type="button">Logout</button>
     </header>
 
-    <main class="container">
-      <section class="stats-grid">
-        <div class="stat-card"><span>Total</span><strong id="statTotal">0</strong></div>
-        <div class="stat-card"><span>Submitted / Pending</span><strong id="statPending">0</strong></div>
-        <div class="stat-card"><span>In Progress</span><strong id="statProgress">0</strong></div>
-        <div class="stat-card"><span>Resolved</span><strong id="statResolved">0</strong></div>
-      </section>
+    <section id="adminPanel" class="panel-card hidden">
+      <div class="panel-header">
+        <div>
+          <h2>Admin Panel � Superior University</h2>
+          <p class="hint">Review complaints, filter by department, and update status.</p>
+        </div>
+        <div class="stats-row">
+          <span class="stat-pill" id="statTotal">Total: 0</span>
+          <span class="stat-pill" id="statOpen">Open: 0</span>
+          <span class="stat-pill" id="statResolved">Resolved: 0</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="adminDeptFilter">
+          <option value="ALL">All Departments</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="IT & Networks">IT & Networks</option>
+          <option value="Facilities">Facilities</option>
+        </select>
+        <button id="exportBtn" class="btn-secondary" type="button">Export complaints.txt</button>
+      </div>
+      <div id="adminList" class="complaint-list"></div>
+    </section>
 
-      <section id="submitSection" class="panel">
-        <h2>Register a New Complaint</h2>
-        <form id="complaintForm" class="form-grid">
-          <input id="cmpTitle" type="text" placeholder="Title (e.g., Projector not working)" required />
-          <select id="cmpDept">
-            <option value="IT & Labs">IT & Labs</option>
-            <option value="Facilities">Facilities</option>
-            <option value="Sanitation">Sanitation</option>
-            <option value="Academic">Academic</option>
-          </select>
-          <input id="cmpLocation" type="text" placeholder="Location (e.g., Block B, Room 12)" required />
-          <textarea id="cmpDesc" rows="3" placeholder="Describe the issue..." required></textarea>
+    <div id="studentPortal" class="hidden">
+      <div class="student-tabs">
+        <button class="tab-btn active" data-view="studentSubmitView" type="button">1. Submit Complaint</button>
+        <button class="tab-btn" data-view="studentTrackView" type="button">2. Track Status</button>
+        <button class="tab-btn" data-view="studentHistoryView" type="button">3. My History</button>
+      </div>
+
+      <section id="studentSubmitView" class="panel-card student-view">
+        <h3>Submit New Complaint</h3>
+        <form id="complaintForm">
+          <input id="cmpTitle" type="text" placeholder="Title (e.g., Computer Lab 3 Internet Issue)" required />
+          <input id="cmpDept" type="text" value="Computer Science" required />
+          <input id="cmpLocation" type="text" value="Lab 3, CS Block" required />
+          <textarea id="cmpDesc" placeholder="Describe your complaint..." required></textarea>
           <button class="btn-primary" type="submit">Submit Complaint</button>
         </form>
-        <p id="submitMsg" class="success-text"></p>
       </section>
 
-      <section id="trackSection" class="panel">
-        <h2>Track Complaint Status</h2>
-        <div class="track-row">
-          <input id="trackIdInput" type="text" placeholder="Enter ID (e.g., CMP-1001)" />
-          <button id="trackBtn" class="btn-primary" type="button">Track</button>
+      <section id="studentTrackView" class="panel-card student-view hidden">
+        <h3>Track Complaint by ID</h3>
+        <div class="row-inline">
+          <input id="trackInput" type="text" value="CMP-1001" placeholder="Enter ID (e.g., CMP-1001)" />
+          <button id="trackBtn" class="btn-secondary" type="button">Track</button>
         </div>
-        <div id="trackResult" class="result-box">Enter a complaint ID to view progress.</div>
+        <div id="trackResult" class="result-box"></div>
       </section>
 
-      <section id="listSection" class="panel">
-        <h2 id="listHeading">My Complaints</h2>
-        <div id="complaintList" class="complaint-list"></div>
+      <section id="studentHistoryView" class="panel-card student-view hidden">
+        <h3>My Submitted Complaints</h3>
+        <div id="studentList" class="complaint-list"></div>
       </section>
-    </main>
+    </div>
   </div>
 
   <script src="app.js"></script>
